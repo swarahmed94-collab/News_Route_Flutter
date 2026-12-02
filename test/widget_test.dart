@@ -1,30 +1,19 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:news_route/main.dart';
+import 'package:news_route/data/news_repository.dart';
+import 'package:news_route/services/news_api_service.dart';
+import 'package:news_route/state/news_app_state.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
-
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
-
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+  testWidgets('Home renders categories returned by API', (tester) async {
+    final repo = NewsRepository(api: NewsApiService(baseUrl:'http://localhost:8000', client: MockClient((_) async => http.Response('{"status":"ok","categories":["sports"]}', 200))));
+    await tester.pumpWidget(NewsRouteApp(state: NewsAppState(repo)));
+    await tester.pump(const Duration(milliseconds: 1100));
+    await tester.pumpAndSettle();
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.bySemanticsLabel('Sports, View All'), findsOneWidget);
+    expect(find.bySemanticsLabel('Business, View All'), findsNothing);
   });
 }

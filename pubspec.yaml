@@ -1,12 +1,13 @@
 name: news_route
 version: 1.0.0+1
-description: Figma News application in Flutter, using only supplied export assets and the documented NewsAPI.
+description: Figma News application in Flutter, using live news through a keyless REST API.
 publish_to: none
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
 
 dependencies:
+  http: ^1.2.2
   flutter:
     sdk: flutter
 

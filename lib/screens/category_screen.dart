@@ -148,17 +148,15 @@ class _CategoryScreenState extends State<CategoryScreen> {
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(24),
-                        child: Text(
-                          _error!,
-                          textAlign: TextAlign.center,
-                        ),
+                        child: Column(mainAxisSize: MainAxisSize.min, children: [Text(_error!, textAlign: TextAlign.center), TextButton(onPressed: _initialize, child: const Text('Retry'))]),
                       ),
                     )
                   : _articles.isEmpty
-                      ? const SizedBox.expand()
+                      ? const Center(child: Text('No articles found.'))
                       : RefreshIndicator(
                           onRefresh: () => _fetch(_selectedSourceIndex),
                           child: ListView.builder(
+                            physics: const AlwaysScrollableScrollPhysics(),
                             padding: const EdgeInsets.fromLTRB(15, 11, 15, 24),
                             itemCount: _articles.length,
                             itemBuilder: (context, index) {

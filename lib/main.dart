@@ -4,11 +4,10 @@ import 'data/news_repository.dart';
 import 'screens/news_shell.dart';
 import 'state/news_app_state.dart';
 
-const String newsApiKey = String.fromEnvironment('NEWS_API_KEY');
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  final state = NewsAppState(NewsRepository(apiKey: newsApiKey));
+  final state = NewsAppState(NewsRepository());
   runApp(NewsRouteApp(state: state));
 }
 

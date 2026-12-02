@@ -17,3 +17,14 @@ ios/Runner.xcworkspace/xcuserdata/
 *.iml
 .idea/
 .DS_Store
+# Widget Preview related
+.widget_preview/
+
+# Local backend configuration
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+.vscode/settings.json

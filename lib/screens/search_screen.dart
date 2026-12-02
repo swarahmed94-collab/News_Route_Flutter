@@ -107,11 +107,11 @@ class _SearchScreenState extends State<SearchScreen> {
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(24),
-                        child: Text(_error!, textAlign: TextAlign.center),
+                        child: Column(mainAxisSize: MainAxisSize.min, children: [Text(_error!, textAlign: TextAlign.center), TextButton(onPressed: () => _fetch(_controller.text), child: const Text('Retry'))]),
                       ),
                     )
                   : _articles.isEmpty
-                      ? const SizedBox.expand()
+                      ? const Center(child: Text('No articles found.'))
                       : ListView.builder(
                           padding: const EdgeInsets.fromLTRB(15, 0, 15, 20),
                           itemCount: _articles.length,
